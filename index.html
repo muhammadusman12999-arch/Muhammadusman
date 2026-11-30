@@ -4624,6 +4624,7 @@ footer .socials a:hover{color:#a69cff}
   <a href="#home">Home</a>
   <a href="#work">Work</a>
   <a href="#design-explorations">Behance</a>
+  <a href="#graphic-design">Graphic</a>
   <a href="#services">Services</a>
   <a href="#tools">Tools</a>
 </div>
@@ -4648,6 +4649,7 @@ footer .socials a:hover{color:#a69cff}
   <a class="active" href="#home">Home</a>
   <a href="#work">Work</a>
   <a href="#design-explorations">Behance</a>
+  <a href="#graphic-design">Graphic</a>
   <a href="#services">Services</a>
   <a href="#tools">Tools</a>
 </nav>
@@ -4932,6 +4934,55 @@ footer .socials a:hover{color:#a69cff}
 
 
 
+
+<style id="graphic-design-styles">
+#graphic-design{position:relative;padding:30px 0}
+.gd-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.gd-head h2{font-size:clamp(36px,4.4vw,56px);line-height:1.02;letter-spacing:-.06em}
+.gd-sub{margin-top:14px;max-width:540px;color:#625f7c;font-size:16.5px;line-height:1.65}
+.gd-note{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#fff;border:1px solid #e9e6f7;color:#4b4866;font:600 13px/1.2 "DM Sans","DM Sans Fallback",sans-serif}
+.gd-note i{width:8px;height:8px;border-radius:50%;background:#6758ff}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:280px;gap:18px}
+.gd-card{position:relative;display:block;border-radius:24px;overflow:hidden;cursor:pointer;background:#15132b;isolation:isolate;border:1px solid rgba(21,18,41,.06);box-shadow:0 14px 40px rgba(40,30,110,.08);transition:transform .55s cubic-bezier(.16,1,.3,1),box-shadow .55s}
+.gd-card.wide{grid-column:span 2}
+.gd-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.gd-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,26,0) 45%,rgba(11,10,26,.85) 100%);z-index:1}
+.gd-card:hover{transform:translateY(-6px);box-shadow:0 28px 60px rgba(40,30,110,.22)}
+.gd-card:hover img{transform:scale(1.05)}
+.gd-info{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:20px 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.gd-info h3{margin:0;font:700 21px/1.15 "Space Grotesk","Space Grotesk Fallback",sans-serif!important;letter-spacing:-.02em;color:#fff!important}
+.gd-info p{margin:6px 0 0!important;font:600 12.5px/1.2 "DM Sans","DM Sans Fallback",sans-serif!important;color:#d4d1ea!important}
+.gd-open{flex:none;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);color:#fff;font:700 12px/1 "DM Sans","DM Sans Fallback",sans-serif;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.gd-card:hover .gd-open{opacity:1;transform:none}
+.gd-count{position:absolute;top:16px;left:16px;z-index:2;padding:6px 11px;border-radius:999px;background:rgba(11,10,26,.6);backdrop-filter:blur(8px);color:#fff;font:700 11px/1 "DM Sans","DM Sans Fallback",sans-serif}
+.gdp-desc{padding:0 30px 22px;margin:0;color:#4b4866;font:400 15.5px/1.65 "DM Sans","DM Sans Fallback",sans-serif;max-width:700px}
+.gdp-tags{display:flex;flex-wrap:wrap;gap:8px;padding:0 30px 24px}
+.gdp-tags span{padding:7px 12px;border-radius:999px;border:1px solid #e6e4ef;color:#4b4866;font:600 12.5px/1 "DM Sans","DM Sans Fallback",sans-serif}
+.gdp-imgs{display:grid;gap:14px;padding:0 30px 30px}
+.gdp-imgs img{display:block;width:100%;height:auto;border-radius:16px;background:#f3f2f8}
+html[data-theme=dark] .gd-sub{color:#a9a6c9!important}
+html[data-theme=dark] .gd-note{background:#15132a;border-color:rgba(255,255,255,.1);color:#d9d6f0}
+html[data-theme=dark] .gd-card{border-color:rgba(255,255,255,.08);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+html[data-theme=dark] .gdp-desc{color:#c9c6e4!important}
+html[data-theme=dark] .gdp-tags span{border-color:rgba(255,255,255,.14);color:#c9c6e4}
+html[data-theme=dark] .gdp-imgs img{background:#1c1936}
+@media (max-width:1000px){.gd-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:240px}.gd-card.wide{grid-column:span 2}}
+@media (max-width:600px){#graphic-design{padding:22px 0}.gd-grid{grid-template-columns:1fr;grid-auto-rows:230px;gap:14px}.gd-card.wide{grid-column:auto}.gd-open{display:none}.gdp-desc,.gdp-tags{padding-left:18px;padding-right:18px}.gdp-imgs{padding:0 0 24px}.gdp-imgs img{border-radius:0}}
+</style>
+
+<section id="graphic-design" aria-labelledby="gd-title">
+ <div class="container">
+  <div class="gd-head">
+   <div>
+    <div class="kicker">Graphic design</div>
+    <h2 id="gd-title">Brands, print and social.<br><span>Made to be noticed.</span></h2>
+    <p class="gd-sub">Brand identities, logos, packaging, posters, brochures and social media kits. Click any project to see every piece.</p>
+   </div>
+   <span class="gd-note"><i></i>Self-initiated concept projects</span>
+  </div>
+  <div class="gd-grid"></div>
+ </div>
+</section>
 
 <section class="services-section premium-services compact-services" id="services">
   <div class="container">
@@ -7177,6 +7228,71 @@ body.bxp-lock{overflow:hidden}
   });
 })();
 </script>
+<aside class="bxp" id="gdp" role="dialog" aria-modal="true" aria-labelledby="gdpTitle" aria-hidden="true" tabindex="-1">
+  <div class="bxp-top">
+    <span class="bxp-count" id="gdpCount"></span>
+    <button class="bxp-btn" id="gdpPrev" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="bxp-btn" id="gdpNext" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button class="bxp-btn" id="gdpClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="bxp-scroll" id="gdpScroll">
+    <div class="bxp-head"><div><div class="bxp-tag" id="gdpTag"></div><h2 id="gdpTitle"></h2></div></div>
+    <p class="gdp-desc" id="gdpDesc"></p>
+    <div class="gdp-tags" id="gdpTags"></div>
+    <div class="gdp-imgs" id="gdpImgs"></div>
+  </div>
+</aside>
+<script id="graphic-design-script">
+(() => {
+  const grid = document.querySelector('#graphic-design .gd-grid'), pane = document.getElementById('gdp'), ov = document.getElementById('bxpOv');
+  if (!grid || !pane) return;
+  const P = [
+    { s: 'juno', n: 14, t: 'Juno, smoothie bar brand identity', c: 'Brand identity', wide: true, col: '#ff5fa2',
+      d: 'Full identity for a smoothie and juice bar. A round fruit with a leaf and a straw becomes a friendly mark in Juno Plum, Berry Pink and Kiwi Lime, applied to cups, staff t-shirts, a tri-fold brochure, web and roll-up banners and Instagram posts.',
+      tags: ['Logo', 'Colour system', 'Cup design', 'Brochure', 'Banners', 'Social media'] },
+    { s: 'volta', n: 8, t: 'Volta, EV charging brand', c: 'Brand identity', col: '#c6f432',
+      d: 'Identity for an electric-vehicle charging network. A charging ring with a bolt cut through it, in Night Navy and Volt lime, with logo construction, colour and type, a bolt pattern, app icons, a branded charging station and stationery.',
+      tags: ['Logo', 'Construction', 'Pattern', 'App icon', 'Stationery'] },
+    { s: 'logofolio', n: 5, t: 'Logofolio, selected marks', c: 'Logo design', col: '#6758ff',
+      d: 'Twelve original logo marks for brands in outdoor gear, finance, travel, audio, AI and fashion. Each mark uses simple geometry and two colours, so it works as an app icon, a favicon and a shop sign.',
+      tags: ['Logo design', 'Symbols', 'Minimal marks'] },
+    { s: 'pulp', n: 4, t: 'Pulp, juice packaging', c: 'Packaging', col: '#ff9a3d',
+      d: 'A gable-top carton for a cold-pressed juice brand in three flavours. The citrus-slice mark and wordmark stay fixed while colour and flavour name change, so the range reads clearly on a crowded shelf.',
+      tags: ['Packaging', 'Label design', 'Branding'] },
+    { s: 'smash', n: 8, t: 'Smash Club, social media kit', c: 'Social media', col: '#ef4444',
+      d: 'A six-post Instagram kit for a smash-burger restaurant: a menu drop, a 2-for-1 deal, the menu, a grand opening, a customer review and a weekend fries offer, in loud red, yellow and black.',
+      tags: ['Instagram posts', 'Advertising', 'Illustration'] },
+    { s: 'echo', n: 5, t: 'Echo Fest, poster series', c: 'Poster design', col: '#a855f7',
+      d: 'Three posters for a three-day music festival. Each one turns sound into a shape: spreading rings, a waveform and a setting sun, tied together by bold gradients, big type and a shared info bar.',
+      tags: ['Posters', 'Typography', 'Print'] },
+    { s: 'brochures', n: 3, t: 'Tri-fold brochures', c: 'Print design', wide: true, col: '#20b486',
+      d: 'Three A4 tri-fold brochures for a real-estate developer (Urbanest), a corporate firm (Nexa) and a clinic (CareWell), each with its own layout, imagery and colour system.',
+      tags: ['Brochure', 'Print layout', 'Typography'] }
+  ];
+  const base = 'assets/images/graphic/';
+  grid.innerHTML = P.map((p, i) => `<a class="gd-card${p.wide ? ' wide' : ''}" href="#graphic-design" data-i="${i}" aria-label="Open ${p.t}"><img src="${base}${p.s}/cover.jpg" alt="${p.t}, concept by Muhammad Usman" loading="lazy" decoding="async"><span class="gd-count">${p.n} images</span><div class="gd-info"><div><h3>${p.t}</h3><p>${p.c} · Concept</p></div><span class="gd-open">View project</span></div></a>`).join('');
+  const $ = id => document.getElementById(id);
+  let cur = 0, last = null;
+  const show = k => {
+    cur = (k + P.length) % P.length; const p = P[cur];
+    pane.style.setProperty('--bc', p.col);
+    $('gdpCount').textContent = `Project ${cur + 1} of ${P.length}`;
+    $('gdpTag').innerHTML = `<i></i>${p.c} · Concept`;
+    $('gdpTitle').textContent = p.t;
+    $('gdpDesc').textContent = p.d;
+    $('gdpTags').innerHTML = p.tags.map(t => `<span>${t}</span>`).join('');
+    $('gdpImgs').innerHTML = Array.from({ length: p.n }, (_, j) => `<img src="${base}${p.s}/${String(j + 1).padStart(2, '0')}.jpg" alt="${p.t}, image ${j + 1}" loading="${j < 2 ? 'eager' : 'lazy'}" decoding="async">`).join('');
+    $('gdpScroll').scrollTop = 0;
+  };
+  const open = i => { last = document.activeElement; show(i); ov && ov.classList.add('open'); pane.classList.add('open'); pane.setAttribute('aria-hidden', 'false'); document.body.classList.add('bxp-lock'); setTimeout(() => $('gdpClose').focus({ preventScroll: true }), 60); };
+  const close = () => { if (!pane.classList.contains('open')) return; ov && ov.classList.remove('open'); pane.classList.remove('open'); pane.setAttribute('aria-hidden', 'true'); document.body.classList.remove('bxp-lock'); last && last.focus({ preventScroll: true }); };
+  grid.addEventListener('click', e => { const c = e.target.closest('.gd-card'); if (!c) return; e.preventDefault(); e.stopPropagation(); open(+c.dataset.i); }, true);
+  $('gdpClose').onclick = close; $('gdpPrev').onclick = () => show(cur - 1); $('gdpNext').onclick = () => show(cur + 1);
+  ov && ov.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (!pane.classList.contains('open')) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') show(cur + 1); else if (e.key === 'ArrowLeft') show(cur - 1); });
+})();
+</script>
+
 
 
 <script id="ux-work-horizontal-script">
@@ -7903,7 +8019,7 @@ html[data-theme=dark] .hg-w{background-image:linear-gradient(90deg,#a69cff,#ff7a
 </style>
 <script id="heading-gradient-script">
 (() => {
-  const T = { '#work': 'Projects', '#design-explorations': 'One design mindset.', '#about': 'easier to use.', '#tools': 'into products.', '#services': 'from strategy to handoff.', '#kind-words': 'about working with me.' };
+  const T = { '#work': 'Projects', '#design-explorations': 'One design mindset.', '#about': 'easier to use.', '#tools': 'into products.', '#graphic-design': 'Made to be noticed.', '#services': 'from strategy to handoff.', '#kind-words': 'about working with me.' };
   const words = h2 => { const w = [...h2.querySelectorAll('.ux-wi')]; if (w.length) return w;
     const out = []; const walk = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const parts = c.textContent.split(/(\s+)/); const frag = document.createDocumentFragment(); parts.forEach(p => { if (!p) return; if (/^\s+$/.test(p)) frag.append(p); else { const s = document.createElement('span'); s.textContent = p; frag.append(s); out.push(s); } }); c.replaceWith(frag); } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c); }); }; walk(h2); return out; };
   const paint = () => Object.entries(T).forEach(([sel, phrase]) => {
@@ -7965,9 +8081,9 @@ html[data-theme=dark] .wp-card span{background-color:transparent}
 
 /* behance */
 html[data-theme=dark] body #home{background:#0b0a16!important;background-image:none!important}
-html[data-theme=dark] body #design-explorations.bx,html[data-theme=dark] body #about,html[data-theme=dark] body #tools,html[data-theme=dark] body #services,html[data-theme=dark] body #kind-words,html[data-theme=dark] body #work{background-color:#0b0a16!important;background-size:auto,auto,44px 44px,44px 44px!important;background-repeat:no-repeat,no-repeat,repeat,repeat!important}
-html[data-theme=dark] body #work,html[data-theme=dark] body #services,html[data-theme=dark] body #kind-words{background-image:radial-gradient(620px 470px at 6% 290px,rgba(103,88,255,.55),rgba(103,88,255,.14) 42%,transparent 70%),radial-gradient(520px 420px at 96% calc(100% - 160px),rgba(255,122,217,.14),transparent 70%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px)!important}
-html[data-theme=dark] body #design-explorations.bx,html[data-theme=dark] body #tools{background-image:radial-gradient(620px 470px at 94% 290px,rgba(103,88,255,.5),rgba(103,88,255,.12) 42%,transparent 70%),radial-gradient(520px 420px at 96% calc(100% - 160px),rgba(255,122,217,.14),transparent 70%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px)!important}
+html[data-theme=dark] body #design-explorations.bx,html[data-theme=dark] body #graphic-design,html[data-theme=dark] body #tools,html[data-theme=dark] body #services,html[data-theme=dark] body #kind-words,html[data-theme=dark] body #work{background-color:#0b0a16!important;background-size:auto,auto,44px 44px,44px 44px!important;background-repeat:no-repeat,no-repeat,repeat,repeat!important}
+html[data-theme=dark] body #work,html[data-theme=dark] body #graphic-design,html[data-theme=dark] body #tools{background-image:radial-gradient(620px 470px at 6% 290px,rgba(103,88,255,.55),rgba(103,88,255,.14) 42%,transparent 70%),radial-gradient(520px 420px at 96% calc(100% - 160px),rgba(255,122,217,.14),transparent 70%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px)!important}
+html[data-theme=dark] body #design-explorations.bx,html[data-theme=dark] body #services,html[data-theme=dark] body #kind-words{background-image:radial-gradient(620px 470px at 94% 290px,rgba(103,88,255,.5),rgba(103,88,255,.12) 42%,transparent 70%),radial-gradient(520px 420px at 96% calc(100% - 160px),rgba(255,122,217,.14),transparent 70%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px)!important}
 html[data-theme=dark] body #design-explorations .bx-bg{display:none!important}
 html[data-theme=dark] .bx-sub{color:#a9a6c9!important}
 html[data-theme=dark] .bx-profile{background:#15132a!important;border-color:rgba(255,255,255,.1)!important;box-shadow:none!important}
