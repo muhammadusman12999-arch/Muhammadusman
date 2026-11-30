@@ -8002,6 +8002,46 @@ html[data-theme=dark] body footer#contact-footer.ft2{background-color:#0b0a16!im
 .ft2-cols{padding-top:40px!important;padding-bottom:28px!important}
 @media (max-width:640px){html body #work#work,html body #design-explorations#design-explorations,html body #services#services,html body #tools#tools,html body #kind-words#kind-words{padding-top:22px!important;padding-bottom:22px!important}}
 </style>
+<style id="nav-v2">
+/* Clean editorial top bar */
+html body .nav-wrap{top:0!important;left:0;right:0;padding:0!important;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+body.ux-scrolled .nav-wrap{background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:rgba(21,18,41,.08)}
+html body #nav#nav{height:68px!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important}
+html body #nav .logo{gap:12px!important;padding:0!important;background:none!important}
+html body #nav .logo-mark{width:38px!important;height:38px!important;padding:0!important;background:none!important;border:0!important}
+html body #nav .logo-mark::before,html body #nav .logo-mark::after{display:none!important}
+html body #nav .logo-mark .me-pic{border-radius:50%}
+html body #nav .logo-copy b{font:600 15px/1.2 "DM Sans","DM Sans Fallback",sans-serif!important;letter-spacing:-.01em!important;color:#151229!important}
+html body #nav .logo-copy small{margin-top:2px!important;font:500 12.5px/1.2 "DM Sans","DM Sans Fallback",sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#6f6c87!important}
+html body #nav .nav-links{gap:30px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+html body #nav .nav-links .ux-ind,html body #nav .ux-nav-prog{display:none!important}
+html body #nav .nav-links a{position:relative;padding:6px 0!important;border-radius:0!important;background:none!important;color:#5f5c78!important;font:500 14.5px/1 "DM Sans","DM Sans Fallback",sans-serif!important;transition:color .2s}
+html body #nav .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+html body #nav .nav-links a:hover,html body #nav .nav-links a.active,html body #nav .nav-links a.ux-cur{color:#151229!important}
+html body #nav .nav-links a.active::after,html body #nav .nav-links a.ux-cur::after,html body #nav .nav-links a:hover::after{transform:scaleX(1)}
+html body #nav .nav-right{gap:10px!important}
+html body #nav .theme-tg{width:38px!important;height:38px!important;border:0!important;background:transparent!important;color:#5f5c78!important}
+html body #nav .theme-tg:hover{background:rgba(21,18,41,.06)!important;transform:none!important}
+html body #nav .nav-contact{height:auto!important;padding:11px 18px!important;border-radius:10px!important;background:#151229!important;color:#fff!important;font:600 14px/1 "DM Sans","DM Sans Fallback",sans-serif!important;box-shadow:none!important;transform:none!important;gap:0!important}
+html body #nav .nav-contact span{display:none!important}
+html body #nav .nav-contact:hover{background:#6758ff!important}
+/* dark */
+html[data-theme=dark] body.ux-scrolled .nav-wrap{background:rgba(11,10,22,.8);border-bottom-color:rgba(255,255,255,.08)}
+html[data-theme=dark] body #nav .logo-copy b{color:#f4f3fb!important}
+html[data-theme=dark] body #nav .logo-copy small{color:#a3a0bf!important}
+html[data-theme=dark] body #nav .nav-links a{color:#a9a6c9!important}
+html[data-theme=dark] body #nav .nav-links a:hover,html[data-theme=dark] body #nav .nav-links a.active,html[data-theme=dark] body #nav .nav-links a.ux-cur{color:#fff!important}
+html[data-theme=dark] body #nav .theme-tg{background:transparent!important;color:#ffe08a!important}
+html[data-theme=dark] body #nav .theme-tg:hover{background:rgba(255,255,255,.08)!important}
+html[data-theme=dark] body #nav .nav-contact{background:#fff!important;color:#151229!important}
+html[data-theme=dark] body #nav .nav-contact:hover{background:#a69cff!important;color:#151229!important}
+html body #nav .logo-copy b,html body #nav .nav-contact{white-space:nowrap!important}
+html body #nav .menu{background:transparent!important;border:1px solid rgba(21,18,41,.14)!important;border-radius:10px!important;box-shadow:none!important}
+html body #nav .menu span{background:#151229!important}
+html[data-theme=dark] body #nav .menu{border-color:rgba(255,255,255,.16)!important}
+html[data-theme=dark] body #nav .menu span{background:#fff!important}
+@media (max-width:700px){html body #nav#nav{height:60px!important}html body #nav .logo-mark{width:34px!important;height:34px!important}html body #nav .logo-copy b{font-size:14px!important}html body #nav .nav-right{gap:6px!important}html body #nav .nav-contact{padding:9px 13px!important;font-size:13px!important}html body #nav .theme-tg{width:34px!important;height:34px!important}}
+</style>
 <style id="about-short">#about.designer-about{display:none!important}</style>
 <style id="me-pic-styles">
 .me-pic{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 30%}
