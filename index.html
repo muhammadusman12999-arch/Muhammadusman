@@ -5428,6 +5428,10 @@ html[data-theme=dark] .gdp-imgs img{background:#1c1936}
         <span class="tool-mark motion-mark">Fm</span>
         <span><strong>Figma Motion</strong><small>Motion Design</small></span>
       </div>
+      <div class="tool-badge badge-xd">
+        <span class="tool-mark">Xd</span>
+        <span><strong>Adobe XD</strong><small>UI Design</small></span>
+      </div>
       <div class="tool-badge badge-sketch">
         <span class="tool-mark sketch-mark">S</span>
         <span><strong>Sketch</strong><small>Interface Design</small></span>
@@ -5518,6 +5522,11 @@ html[data-theme=dark] .gdp-imgs img{background:#1c1936}
 .tk2-tool b{display:block;font:700 16.5px/1.2 "Space Grotesk","Space Grotesk Fallback",sans-serif}
 .tk2-tool small{display:block;margin-top:3px;color:#a9a6c9;font:500 12.5px/1.2 "DM Sans","DM Sans Fallback",sans-serif}
 .tk2-cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0 52px}
+.tk2-ic.lg{background:#fff!important;box-shadow:0 6px 16px rgba(0,0,0,.25)!important;overflow:hidden;padding:0}
+.tk2-ic.lg img{display:block;width:100%;height:100%;object-fit:cover}
+.tk2-ic.lg.pad{padding:7px}
+.tk2-ic.lg.pad img{object-fit:contain}
+.tk2-cat li .tk2-ic.lg.pad{padding:4px}
 .tk2-cat{padding:22px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);transition:border-color .3s,background .3s}
 .tk2-cat:hover{border-color:rgba(166,156,255,.5);background:rgba(255,255,255,.06)}
 .tk2-cat h4{display:flex;justify-content:space-between;align-items:center;margin:0 0 16px;font:700 12px/1 "DM Sans","DM Sans Fallback",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a69cff}
@@ -5533,11 +5542,13 @@ html[data-theme=dark] .gdp-imgs img{background:#1c1936}
 <script id="tools-v2-script">
 (() => {
   const sec = document.getElementById('tools'), stage = sec && sec.querySelector('.toolkit-3d-stage'); if (!stage) return;
-  const tools = [...stage.querySelectorAll('.tool-badge')].map(b => ({ n: b.querySelector('strong')?.textContent.trim(), u: b.querySelector('small')?.textContent.trim(), m: b.querySelector('.tool-mark')?.innerHTML || '' }));
+  const LOGO = { 'Figma': 'figma.png', 'FigJam': 'figma.png', 'Figma Make': 'figma.png', 'Figma Motion': 'figma.png', 'Figma Agent': 'figma.png', 'Framer': 'framer.png', 'Claude Design': 'claude.png', 'Illustrator': 'illustrator.svg', 'Adobe XD': 'xd.svg', 'Sketch': 'sketch.png', 'Canva': 'canva.png', 'CapCut': 'capcut.png', 'Google Stitch': 'stitch.png', 'FocuSee': 'focusee.png' };
+  const PAD = { 'Claude Design': 1, 'Canva': 1 };
+  const tools = [...stage.querySelectorAll('.tool-badge')].map(b => { const n = b.querySelector('strong')?.textContent.trim(); const lg = LOGO[n]; return { n, u: b.querySelector('small')?.textContent.trim(), m: lg ? `<img src="assets/images/tools/${lg}" alt="" loading="lazy" decoding="async">` : (b.querySelector('.tool-mark')?.innerHTML || ''), lg: !!lg, pad: !!PAD[n] }; });
   const by = Object.fromEntries(tools.map(t => [t.n, t]));
-  const CATS = [['Design', ['Figma', 'Sketch', 'Illustrator', 'FigJam']], ['AI', ['Claude Design', 'Figma Make', 'Figma Agent', 'Google Stitch']], ['Prototype & motion', ['Framer', 'Figma Motion']], ['Content & video', ['Canva', 'CapCut', 'FocuSee']]];
+  const CATS = [['Design', ['Figma', 'Adobe XD', 'Sketch', 'Illustrator']], ['AI', ['Claude Design', 'Figma Make', 'Figma Agent', 'Google Stitch']], ['Prototype & motion', ['Framer', 'Figma Motion']], ['Content & video', ['Canva', 'CapCut', 'FocuSee']]];
   const ai = CATS[1][1].filter(n => by[n]).length;
-  const card = t => `<div class="tk2-tool"><span class="tk2-ic">${t.m}</span><span><b>${t.n}</b><small>${t.u}</small></span></div>`;
+  const card = t => `<div class="tk2-tool"><span class="tk2-ic${t.lg ? ' lg' : ''}${t.pad ? ' pad' : ''}">${t.m}</span><span><b>${t.n}</b><small>${t.u}</small></span></div>`;
   const half = Math.ceil(tools.length / 2), r1 = tools.slice(0, half), r2 = tools.slice(half);
   const row = (arr, rev) => `<div class="tk2-row${rev ? ' rev' : ''}">${[...arr, ...arr, ...arr, ...arr].map(card).join('')}</div>`;
   const el = document.createElement('div'); el.className = 'tk2 reveal';
@@ -5545,7 +5556,7 @@ html[data-theme=dark] .gdp-imgs img{background:#1c1936}
     <div class="tk2-top"><div><h3>One toolkit, <span>from first idea to live product.</span></h3><p>The design, AI and motion tools I use every day to research, design, prototype and ship.</p></div>
       <div class="tk2-stats"><div class="tk2-stat"><b>${tools.length}</b><small>Tools in my workflow</small></div><div class="tk2-stat"><b>${ai}</b><small>AI-powered tools</small></div><div class="tk2-stat"><b>4</b><small>Areas covered</small></div></div></div>
     <div class="tk2-rows" aria-hidden="true">${row(r1)}${row(r2, true)}</div>
-    <div class="tk2-cats">${CATS.map(([c, ns]) => { const l = ns.filter(n => by[n]); return `<div class="tk2-cat"><h4>${c}<i>${l.length}</i></h4><ul>${l.map(n => `<li><span class="tk2-ic">${by[n].m}</span>${n}</li>`).join('')}</ul></div>`; }).join('')}</div>`;
+    <div class="tk2-cats">${CATS.map(([c, ns]) => { const l = ns.filter(n => by[n]); return `<div class="tk2-cat"><h4>${c}<i>${l.length}</i></h4><ul>${l.map(n => `<li><span class="tk2-ic${by[n].lg ? ' lg' : ''}${by[n].pad ? ' pad' : ''}">${by[n].m}</span>${n}</li>`).join('')}</ul></div>`; }).join('')}</div>`;
   stage.after(el); sec.classList.add('tk2-on');
   requestAnimationFrame(() => el.classList.add('on', 'visible', 'in'));
 })();
