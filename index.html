@@ -4858,7 +4858,7 @@ footer .socials a:hover{color:#a69cff}
   <div class="work-grid" hidden></div>
   <div class="wp-grid">
    <article class="wp-card reveal" data-name="TalentPick AI: Resume Screening" tabindex="0" role="button" aria-label="View details for TalentPick AI: Resume Screening">
-    <div class="wp-media"><video muted loop playsinline preload="none" poster="assets/images/case-talentpick.jpg" data-src="assets/videos/case-talentpick.mp4"></video><span class="wp-hint">View project details</span></div>
+    <div class="wp-media"><video muted loop playsinline preload="metadata" poster="assets/images/case-talentpick.jpg" data-src="assets/videos/case-talentpick.mp4"></video><span class="wp-hint">View project details</span></div>
     <div class="wp-body">
      <span class="wp-cat">AI recruitment · HR tech</span>
      <h3>Cutting CV screening time by up to 30% with an AI recruitment platform</h3>
@@ -4869,7 +4869,7 @@ footer .socials a:hover{color:#a69cff}
     </div>
    </article>
    <article class="wp-card reveal" data-name="LocalGap: Competitor Insights" tabindex="0" role="button" aria-label="View details for LocalGap: Competitor Insights">
-    <div class="wp-media"><video muted loop playsinline preload="none" poster="assets/images/case-localgap.jpg" data-src="assets/videos/case-localgap.mp4"></video><span class="wp-hint">View project details</span></div>
+    <div class="wp-media"><video muted loop playsinline preload="metadata" poster="assets/images/case-localgap.jpg" data-src="assets/videos/case-localgap.mp4"></video><span class="wp-hint">View project details</span></div>
     <div class="wp-body">
      <span class="wp-cat">SaaS · Local business</span>
      <h3>Turning hundreds of competitor reviews into one clear weekly plan</h3>
@@ -8006,11 +8006,17 @@ body.pd-lock{overflow:hidden}
 (() => {
   const vids = document.querySelectorAll('#work .wp-media video');
   if (!vids.length || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const load = v => { if (!v.src) { v.preload = 'auto'; v.src = v.dataset.src; v.load(); } };
+  // start downloading well before the card is on screen
+  const pre = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { load(e.target); pre.unobserve(e.target); } }), { rootMargin: '1200px 0px' });
   const io = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
-    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
-  }), { threshold: .35 });
-  vids.forEach(v => { v.muted = true; io.observe(v); });
+    if (e.isIntersecting) { load(v); const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+  }), { threshold: .15 });
+  vids.forEach(v => { v.muted = true; pre.observe(v); io.observe(v); });
+  // the first two sit right under the hero: fetch them as soon as the page has loaded
+  const early = () => [...vids].slice(0, 2).forEach(load);
+  if (document.readyState === 'complete') early(); else addEventListener('load', early, { once: true });
 })();
 </script>
 <style id="tight-spacing">
