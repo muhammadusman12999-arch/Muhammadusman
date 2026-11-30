@@ -7269,9 +7269,9 @@ body.bxp-lock{overflow:hidden}
     { s: 'talentpick', n: 7, t: 'Logo & brand identity', c: 'Brand identity', wide: true, col: '#0169E4',
       d: 'Brand guidelines for an AI hiring platform. A person merged with a magnifier forms the mark, set in TalentPick Blue with Poppins, then carried across a full stationery set and real touchpoints like the app launch screen, office signage and LinkedIn.',
       tags: ['Logo', 'Colour system', 'Typography', 'Stationery', 'Brand guidelines'] },
-    { s: 'volta', n: 8, t: 'Volta, EV charging brand', c: 'Brand identity', col: '#c6f432',
-      d: 'Identity for an electric-vehicle charging network. A charging ring with a bolt cut through it, in Night Navy and Volt lime, with logo construction, colour and type, a bolt pattern, app icons, a branded charging station and stationery.',
-      tags: ['Logo', 'Construction', 'Pattern', 'App icon', 'Stationery'] },
+    { s: 'volta', n: 3, v: 3, t: 'Social media', c: 'Social media', col: '#c6f432',
+      d: 'Social media for Volta, an EV charging brand. LinkedIn feed, cover and hiring posts, a five-slide Instagram carousel with feed posts, and a Charge Forward ad campaign sized for Facebook, Instagram Stories and display.',
+      tags: ['LinkedIn', 'Instagram carousel', 'Ad campaign', 'Display ads'] },
     { s: 'logofolio', n: 5, t: 'Logofolio, selected marks', c: 'Logo design', col: '#6758ff',
       d: 'Twelve original logo marks for brands in outdoor gear, finance, travel, audio, AI and fashion. Each mark uses simple geometry and two colours, so it works as an app icon, a favicon and a shop sign.',
       tags: ['Logo design', 'Symbols', 'Minimal marks'] },
@@ -7292,7 +7292,7 @@ body.bxp-lock{overflow:hidden}
       tags: ['Logo', 'Colour system', 'Cup design', 'Brochure', 'Banners', 'Social media'] }
   ];
   const base = 'assets/images/graphic/';
-  grid.innerHTML = P.map((p, i) => `<a class="gd-card${p.wide ? ' wide' : ''}${p.full ? ' full' : ''}" href="#graphic-design" data-i="${i}" aria-label="Open ${p.t}"><img src="${base}${p.s}/cover.jpg" alt="${p.t}, concept by Muhammad Usman" loading="lazy" decoding="async"><span class="gd-count">${p.n} images</span><div class="gd-info"><div><h3>${p.t}</h3></div><span class="gd-open">View project</span></div></a>`).join('');
+  grid.innerHTML = P.map((p, i) => `<a class="gd-card${p.wide ? ' wide' : ''}${p.full ? ' full' : ''}" href="#graphic-design" data-i="${i}" aria-label="Open ${p.t}"><img src="${base}${p.s}/cover.jpg${p.v ? "?v=" + p.v : ""}" alt="${p.t}, concept by Muhammad Usman" loading="lazy" decoding="async"><span class="gd-count">${p.n} images</span><div class="gd-info"><div><h3>${p.t}</h3></div><span class="gd-open">View project</span></div></a>`).join('');
   const $ = id => document.getElementById(id);
   let cur = 0, last = null;
   const show = k => {
@@ -7303,7 +7303,7 @@ body.bxp-lock{overflow:hidden}
     $('gdpTitle').textContent = p.t;
     $('gdpDesc').textContent = p.d;
     $('gdpTags').innerHTML = p.tags.map(t => `<span>${t}</span>`).join('');
-    $('gdpImgs').innerHTML = Array.from({ length: p.n }, (_, j) => `<img src="${base}${p.s}/${String(j + 1).padStart(2, '0')}.jpg" alt="${p.t}, image ${j + 1}" loading="${j < 2 ? 'eager' : 'lazy'}" decoding="async">`).join('');
+    $('gdpImgs').innerHTML = Array.from({ length: p.n }, (_, j) => `<img src="${base}${p.s}/${String(j + 1).padStart(2, '0')}.jpg${p.v ? '?v=' + p.v : ''}" alt="${p.t}, image ${j + 1}" loading="${j < 2 ? 'eager' : 'lazy'}" decoding="async">`).join('');
     $('gdpScroll').scrollTop = 0;
   };
   const open = i => { last = document.activeElement; show(i); ov && ov.classList.add('open'); pane.classList.add('open'); pane.setAttribute('aria-hidden', 'false'); document.body.classList.add('bxp-lock'); setTimeout(() => $('gdpClose').focus({ preventScroll: true }), 60); };
