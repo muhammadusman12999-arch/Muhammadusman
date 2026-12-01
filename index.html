@@ -7277,25 +7277,7 @@ body.bxp-lock{overflow:hidden}
       tags: ['LinkedIn', 'Instagram carousel', 'Ad campaign', 'Display ads'] },
     { s: 'kora', n: 3, v: 5, t: 'Print & packaging', c: 'Packaging', wide: true, col: '#C6633C',
       d: 'Print and packaging for Kora, a specialty coffee roaster. Stand-up bean pouches in three blends, a gift box and takeaway cup, cold-brew bottle and ground-coffee jar labels with flat print artwork, and a folded cafe menu.',
-      tags: ['Product packaging', 'Label design', 'Menu design', 'Print'] },
-    { s: 'logofolio', n: 5, t: 'Logofolio, selected marks', c: 'Logo design', col: '#6758ff',
-      d: 'Twelve original logo marks for brands in outdoor gear, finance, travel, audio, AI and fashion. Each mark uses simple geometry and two colours, so it works as an app icon, a favicon and a shop sign.',
-      tags: ['Logo design', 'Symbols', 'Minimal marks'] },
-    { s: 'pulp', n: 4, t: 'Pulp, juice packaging', c: 'Packaging', col: '#ff9a3d',
-      d: 'A gable-top carton for a cold-pressed juice brand in three flavours. The citrus-slice mark and wordmark stay fixed while colour and flavour name change, so the range reads clearly on a crowded shelf.',
-      tags: ['Packaging', 'Label design', 'Branding'] },
-    { s: 'smash', n: 8, t: 'Smash Club, social media kit', c: 'Social media', col: '#ef4444',
-      d: 'A six-post Instagram kit for a smash-burger restaurant: a menu drop, a 2-for-1 deal, the menu, a grand opening, a customer review and a weekend fries offer, in loud red, yellow and black.',
-      tags: ['Instagram posts', 'Advertising', 'Illustration'] },
-    { s: 'echo', n: 5, t: 'Echo Fest, poster series', c: 'Poster design', col: '#a855f7',
-      d: 'Three posters for a three-day music festival. Each one turns sound into a shape: spreading rings, a waveform and a setting sun, tied together by bold gradients, big type and a shared info bar.',
-      tags: ['Posters', 'Typography', 'Print'] },
-    { s: 'brochures', n: 3, t: 'Tri-fold brochures', c: 'Print design', wide: true, col: '#20b486',
-      d: 'Three A4 tri-fold brochures for a real-estate developer (Urbanest), a corporate firm (Nexa) and a clinic (CareWell), each with its own layout, imagery and colour system.',
-      tags: ['Brochure', 'Print layout', 'Typography'] },
-    { s: 'juno', n: 14, t: 'Juno, smoothie bar brand identity', c: 'Brand identity', full: true, col: '#ff5fa2',
-      d: 'Full identity for a smoothie and juice bar. A round fruit with a leaf and a straw becomes a friendly mark in Juno Plum, Berry Pink and Kiwi Lime, applied to cups, staff t-shirts, a tri-fold brochure, web and roll-up banners and Instagram posts.',
-      tags: ['Logo', 'Colour system', 'Cup design', 'Brochure', 'Banners', 'Social media'] }
+      tags: ['Product packaging', 'Label design', 'Menu design', 'Print'] }
   ];
   const base = 'assets/images/graphic/';
   grid.innerHTML = P.map((p, i) => `<a class="gd-card${p.wide ? ' wide' : ''}${p.full ? ' full' : ''}" href="#graphic-design" data-i="${i}" aria-label="Open ${p.t}"><img src="${base}${p.s}/cover.jpg${p.v ? "?v=" + p.v : ""}" alt="${p.t}, concept by Muhammad Usman" loading="lazy" decoding="async"><span class="gd-count">${p.n} images</span><div class="gd-info"><div><h3>${p.t}</h3></div><span class="gd-open">View project</span></div></a>`).join('');
