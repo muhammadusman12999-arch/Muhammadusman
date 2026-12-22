@@ -5313,106 +5313,14 @@ let x0=null;S.addEventListener('pointerdown',e=>x0=e.clientX);S.addEventListener
 go(0);auto()};
 if(document.readyState!=='loading')init();else addEventListener('DOMContentLoaded',init)})();
 </script>
-<div class="sr-player" id="srPlayer" role="region" aria-label="Showreel: a 15-second motion video of Muhammad Usman's Behance designs">
-
-  <div class="sr-top"><span class="sr-live">Bē SHOWREEL</span><span class="t">50 designs · Mobile apps &amp; dashboards</span><span class="q">4K</span></div>
-  <div class="sr" aria-hidden="true">
-    <div class="sr-bg"></div>
-    <div class="sr-scene s-intro" data-d="1.8"><div class="orb"></div>
-      <div class="core"><span class="sr-k">Behance showreel · 2026</span>
-        <h3 class="kt"><span><i style="--i:0">Muhammad</i></span> <span class="grad"><i style="--i:1" class="grad">Usman</i></span></h3>
-        <div class="role">UI / UX DESIGNER</div></div></div>
-    <div class="sr-scene s-mobile" data-d="1.6"><div class="lane a"></div><div class="lane b"></div>
-      <div class="big"><b class="grad" data-to="34">0</b><span>Mobile apps</span><small>iOS · Android · Concepts</small></div></div>
-    <div class="sr-scene s-dash" data-d="1.6"><div class="stack"></div>
-      <div class="big"><b class="grad" data-to="16">0</b><span>Web dashboards</span><small>SaaS · Analytics · Admin</small></div></div>
-    <!-- industry cuts generated -->
-    <div class="sr-scene s-wall" data-d="2.6"><div class="cols"></div>
-      <div class="big"><b class="grad">50+</b><span>designs on Behance</span><small>Mobile apps · Dashboards · Web</small></div></div>
-    <div class="sr-noise"></div><div class="sr-flash"></div>
-  </div>
-  <div class="sr-ctrl">
-    <button class="sr-play" type="button" aria-label="Pause showreel"><svg viewBox="0 0 14 14" fill="currentColor"><rect x="2" y="1" width="3.6" height="12" rx="1"/><rect x="8.4" y="1" width="3.6" height="12" rx="1"/></svg></button>
-    <div class="sr-bar" title="Seek"><i></i><span class="sr-ticks"></span></div>
-    <span class="sr-time">0:00 / 0:15</span>
-  </div>
-<script>
-(() => {
- const init = () => {
-  const P = document.getElementById('srPlayer'); if (!P || P.dataset.ready) return;
-  const tiles = [...document.querySelectorAll('#design-explorations .bx-tile')].map(t => ({ src: t.querySelector('img')?.src, type: t.dataset.type, cat: t.dataset.cat, name: t.querySelector('h3')?.textContent || '' })).filter(t => t.src);
-  if (tiles.length < 8) { setTimeout(init, 300); return; }
-  P.dataset.ready = '1';
-  const stage = P.querySelector('.sr');
-  const bg = s => `background-image:url('${s}')`;
-  const mob = tiles.filter(t => t.type === 'Mobile app'), dash = tiles.filter(t => t.type === 'Dashboard');
-  stage.querySelector('.s-mobile [data-to]').dataset.to = mob.length; stage.querySelector('.s-dash [data-to]').dataset.to = dash.length;
-  /* intro orbit */
-  const pick = (arr, n, off = 0) => Array.from({ length: n }, (_, i) => arr[(i * 3 + off) % arr.length]);
-  stage.querySelector('.orb').innerHTML = pick(tiles, 10).map((t, i) => { const a = i / 10 * Math.PI * 2; return `<i style="--i:${i};--r:${(i * 41 % 30) - 15}deg;--x:${Math.cos(a) * 40}cqw;--y:${Math.sin(a) * 23}cqw;${bg(t.src)}"></i>`; }).join('');
-  /* mobile lanes */
-  const lane = (arr, off) => pick(arr, 9, off).map(t => `<i style="${bg(t.src)}"></i>`).join('');
-  stage.querySelector('.lane.a').innerHTML = lane(mob, 0); stage.querySelector('.lane.b').innerHTML = lane(mob, 4);
-  /* dashboard stack */
-  stage.querySelector('.stack').innerHTML = pick(dash, 5, 1).map((t, i) => `<i style="--i:${i};${bg(t.src)}"></i>`).join('');
-  /* rapid industry cuts */
-  const COL = {'E-commerce':'#ff6a3d','Education':'#3b6bff','Health & Fitness':'#12a06b','Travel':'#0ea5e9','Finance':'#7c4deb','Food':'#f59e0b','Productivity':'#ec4899','Real Estate':'#0f9fb3','Hiring & work':'#2540ff','Local business':'#16a34a'};
-  const cats = ['E-commerce','Education','Health & Fitness','Travel','Finance','Food'];
-  const wallScene = stage.querySelector('.s-wall');
-  cats.forEach((c, k) => {
-    const t = tiles.find(x => x.cat === c && x.type === 'Mobile app') || tiles.find(x => x.cat === c); if (!t) return;
-    const n = tiles.filter(x => x.cat === c).length;
-    const sc = document.createElement('div'); sc.className = 'sr-scene s-cut'; sc.dataset.d = '.62'; sc.style.setProperty('--pc', COL[c]);
-    sc.innerHTML = `<div class="shot" style="${bg(t.src)}"></div><span class="idx">0${k + 1}</span><div class="lab"><small>${n} designs</small><h4>${c.split(' ').map(w => `<span><i>${w}</i></span>`).join('')}</h4></div>`;
-    stage.insertBefore(sc, wallScene);
-  });
-  /* infinite columns */
-  stage.querySelector('.cols').innerHTML = Array.from({ length: 5 }, (_, c) => `<div class="col">${pick(tiles, 8, c * 5).map(t => `<i style="${bg(t.src)}"></i>`).join('')}</div>`).join('');
-  /* timeline engine */
-  const scenes = [...stage.querySelectorAll('.sr-scene')];
-  const durs = scenes.map(s => +s.dataset.d);
-  const TOTAL = durs.reduce((a, b) => a + b, 0);
-  const starts = durs.reduce((a, d, i) => (a.push(i ? a[i - 1] + durs[i - 1] : 0), a), []);
-  const bar = P.querySelector('.sr-bar i'), time = P.querySelector('.sr-time'), flash = stage.querySelector('.sr-flash');
-  P.querySelector('.sr-ticks').innerHTML = starts.slice(1).map(s => `<b style="left:${s / TOTAL * 100}%"></b>`).join('');
-  const fmt = s => `0:${String(Math.floor(s)).padStart(2, '0')}`;
-  let t = 0, last = performance.now(), cur = -1, playing = true, visible = true;
-  const count = sc => sc.querySelectorAll('[data-to]').forEach(b => {
-    const to = +b.dataset.to, t0 = performance.now();
-    const f = now => { const p = Math.min((now - t0) / 320, 1); b.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1 && sc.classList.contains('on')) requestAnimationFrame(f); };
-    requestAnimationFrame(f);
-  });
-  const show = i => {
-    if (i === cur) return; cur = i;
-    scenes.forEach((s, k) => s.classList.toggle('on', k === i));
-    const s = scenes[i]; s.classList.remove('on'); void s.offsetWidth; s.classList.add('on');
-    if (!s.classList.contains('s-cut') || s.previousElementSibling?.classList.contains('s-cut') === false) { flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go'); }
-    count(s);
-  };
-  const tick = now => {
-    const dt = Math.min(.1, (now - last) / 1000); last = now;
-    if (playing && visible) t = (t + dt) % TOTAL;
-    let i = 0; while (i < starts.length - 1 && t >= starts[i + 1]) i++;
-    show(i);
-    bar.style.transform = `scaleX(${t / TOTAL})`;
-    time.textContent = `${fmt(t)} / 0:${Math.round(TOTAL)}`;
-    requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-  const btn = P.querySelector('.sr-play');
-  btn.addEventListener('click', () => {
-    playing = !playing; P.classList.toggle('paused', !playing);
-    btn.setAttribute('aria-label', playing ? 'Pause showreel' : 'Play showreel');
-    btn.querySelector('svg').innerHTML = playing ? '<rect x="2" y="1" width="3.6" height="12" rx="1"/><rect x="8.4" y="1" width="3.6" height="12" rx="1"/>' : '<path d="M3 1.5v11l9.5-5.5z"/>';
-  });
-  P.querySelector('.sr-bar').addEventListener('click', e => { const r = e.currentTarget.getBoundingClientRect(); t = Math.max(0, Math.min(.999, (e.clientX - r.left) / r.width)) * TOTAL; cur = -1; });
-  if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: .2 }).observe(P);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { playing = false; P.classList.add('paused'); t = starts[starts.length - 1] + .5; }
- };
- if (document.readyState !== 'loading') init(); else addEventListener('DOMContentLoaded', init);
-})();
-</script>
+<div class="sr-player" id="srPlayer" data-ready="1" role="region" aria-label="Video: My Design Toolkit">
+  <video id="tkVideo" src="assets/videos/design-toolkit.mp4" poster="assets/images/design-toolkit-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="My Design Toolkit: Figma, Framer, Webflow, Sketch, Canva, Illustrator and more"></video>
 </div>
+<style id="toolkit-banner-video">
+html body #home #srPlayer:not(#a):not(#b){background:#0d0d1a!important;border-radius:24px!important;overflow:hidden!important;aspect-ratio:16/9;width:100%!important;max-width:none!important;line-height:0}
+html body #home #srPlayer #tkVideo{display:block!important;width:100%!important;height:100%!important;object-fit:cover;border-radius:inherit;background:#0d0d1a}
+</style>
+<script id="tk-video-play">(function(){var v=document.getElementById('tkVideo');if(!v)return;v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});document.addEventListener('visibilitychange',function(){if(!document.hidden){var q=v.play();if(q&&q.catch)q.catch(function(){})}})})();</script>
 
 
 
